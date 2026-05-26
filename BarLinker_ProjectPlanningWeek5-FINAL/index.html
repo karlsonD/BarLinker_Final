@@ -1,0 +1,269 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BarLinker | Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-alt: #eef2ff;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0d6efd;
+  --accent-soft: #dbeafe;
+  --border: #cbd5e1;
+  --shadow: 0 18px 36px rgba(15, 23, 42, 0.12);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+.button,
+a.button {
+  cursor: pointer;
+}
+
+header,
+main,
+section,
+footer,
+article,
+aside,
+nav {
+  background: var(--surface);
+}
+
+.container {
+  width: min(1200px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.page-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.75rem;
+  box-shadow: var(--shadow);
+  padding: 1.75rem;
+}
+
+.section-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--text);
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 2.5vw, 3rem);
+}
+
+h2 {
+  font-size: clamp(1.75rem, 2vw, 2.25rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p,
+li,
+span,
+label,
+a {
+  color: var(--muted);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  text-decoration: none;
+  color: var(--text);
+  border: 1px solid transparent;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.95rem 1.3rem;
+  transition: background 0.2s ease;
+}
+
+.button-primary:hover {
+  background: #0b5ed7;
+}
+
+.button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.95rem 1.3rem;
+}
+
+.input,
+textarea {
+  width: 100%;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  background: #fff;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.input:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-progress {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status-resolved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+@media (max-width: 900px) {
+  .container {
+    width: calc(100% - 2rem);
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .grid-cols-2 {
+    grid-template-columns: 1fr !important;
+  }
+}
+</style>
+</head>
+<body data-page="login" class="min-h-screen bg-slate-100 text-slate-900">
+  <main class="mx-auto flex min-h-screen max-w-2xl items-center px-4 py-12">
+    <section class="w-full rounded-[2rem] bg-white p-10 shadow-2xl shadow-slate-300/30">
+      <div class="mb-10 text-center">
+        <h1 class="text-4xl font-semibold text-slate-900">Welcome to BarLinker</h1>
+        <p class="mt-3 text-sm text-slate-500">Sign in to manage reports, post announcements, and view barangay updates.</p>
+      </div>
+      <form id="loginForm" class="space-y-5">
+        <div>
+          <label for="loginEmail" class="block text-sm font-medium text-slate-700">Email</label>
+          <input id="loginEmail" type="email" required class="mt-2 w-full rounded-3xl border border-slate-300 px-4 py-3 text-slate-900 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-200" placeholder="resident@barangay.com">
+        </div>
+        <div>
+          <label for="loginPassword" class="block text-sm font-medium text-slate-700">Password</label>
+          <input id="loginPassword" type="password" required class="mt-2 w-full rounded-3xl border border-slate-300 px-4 py-3 text-slate-900 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-200" placeholder="••••••••">
+        </div>
+        <div id="loginError" class="hidden rounded-3xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"></div>
+        <button type="submit" class="w-full rounded-3xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-700">Sign in</button>
+      </form>
+      <div class="mt-8 rounded-[1.5rem] bg-slate-50 p-5 text-sm text-slate-600">
+        <p class="font-semibold text-slate-900">Demo accounts</p>
+        <p class="mt-3">Resident: <span class="font-medium">resident@barangay.com</span> / <span class="font-medium">resident123</span></p>
+        <p class="mt-2">Admin: <span class="font-medium">admin@barangay.com</span> / <span class="font-medium">admin123</span></p>
+      </div>
+      <div class="mt-6 text-center text-sm text-slate-500">
+        <a href="announcements.html" class="font-semibold text-sky-600 hover:text-sky-700">View announcements</a>
+      </div>
+    </section>
+  </main>
+  <script src="barlinker.js"></script>
+</body>
+</html>
+
+
